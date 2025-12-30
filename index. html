@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>buat fanii🍬</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:"Times New Roman", Times, serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top, #1e3a5f, #020b18);
+  color:#eaf4ff;
+  overflow:hidden;
+}
+
+/* bubble */
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(120,180,255,0.2);
+  filter:blur(6px);
+  animation: float 12s infinite ease-in-out;
+}
+.b1{width:120px;height:120px;top:10%;left:15%;animation-duration:14s;}
+.b2{width:200px;height:200px;bottom:15%;right:10%;animation-duration:18s;}
+.b3{width:80px;height:80px;top:60%;left:70%;animation-duration:10s;}
+
+@keyframes float{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(20px,-30px);}
+  100%{transform:translate(0,0);}
+}
+
+/* tombol */
+#btn, .restart{
+  padding:14px 30px;
+  background:rgba(255,255,255,0.08);
+  color:#eaf4ff;
+  border:1px solid rgba(180,220,255,0.6);
+  border-radius:24px;
+  font-size:18px;
+  backdrop-filter:blur(6px);
+  box-shadow:0 0 18px rgba(120,180,255,0.35);
+}
+
+/* halaman */
+.page{
+  display:none;
+  text-align:center;
+  padding:32px 44px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(180,220,255,0.5);
+  font-size:22px;
+  box-shadow:0 0 25px rgba(120,180,255,0.35);
+  backdrop-filter:blur(8px);
+}
+
+.page.active{
+  display:block;
+}
+
+.restart{
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- bubble -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<button id="btn">klik sini sayang</button>
+
+<div class="page">haloo faniaa sayaangg🌸❤</div>
+<div class="page">sayang,nisa minta maaf yaa??🙁</div>
+<div class="page">maafin nisa uda nyakitin hatinaaa☹️</div>
+ <div class="page">nisa sayaang bangett sama kamuu:(</div>
+ <div class="page">tolong maafin nisaa☹️❤</div>
+
+<!-- halaman terakhir -->
+<div class="page">
+  kalau masih belum dimaafin, ulang yaa… 🫧💙
+  <br>
+  <button class="restart">ulang</button>
+</div>
+
+<script>
+const btn = document.getElementById('btn');
+const pages = document.querySelectorAll('.page');
+const restartBtn = document.querySelector('.restart');
+let index = 0;
+
+btn.onclick = () => {
+  btn.style.display = 'none';
+  pages[0].classList.add('active');
+};
+
+document.body.addEventListener('click', () => {
+  if(btn.style.display !== 'none') return;
+  if(index >= pages.length - 1) return;
+
+  pages[index].classList.remove('active');
+  index++;
+  pages[index].classList.add('active');
+});
+
+// tombol ulang
+restartBtn.onclick = (e) => {
+  e.stopPropagation();
+  pages[index].classList.remove('active');
+  index = 0;
+  btn.style.display = 'block';
+};
+
+</script>
+
+</body>
+</html>
